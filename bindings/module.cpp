@@ -12,7 +12,6 @@
 #include <nanobind/stl/string.h>
 #include <nanobind/stl/tuple.h>
 
-
 namespace nb = nanobind;
 
 NB_MODULE(pycosmos, m)
@@ -21,12 +20,8 @@ NB_MODULE(pycosmos, m)
 
     nb::class_<Kepler>(m, "Kepler")
         .def(nb::init<>())
-        .def(
-            "__init__",
-            [](Kepler *self, double a, double e, double inc, double raan, double argp, double nu) {
-                new (self) Kepler{a, e, inc, raan, argp, nu};
-            },
-            nb::arg("a"), nb::arg("e"), nb::arg("inc"), nb::arg("raan"), nb::arg("argp"), nb::arg("nu"))
+        .def(nb::init<double, double, double, double, double, double>(), nb::arg("a"), nb::arg("e"), nb::arg("inc"),
+             nb::arg("raan"), nb::arg("argp"), nb::arg("nu"))
         .def_rw("a", &Kepler::a)
         .def_rw("e", &Kepler::e)
         .def_rw("inc", &Kepler::inc)

@@ -4,3 +4,4 @@ build/
 .vscode/
 .clang-format
 .venv
+tests/__pycache__/
