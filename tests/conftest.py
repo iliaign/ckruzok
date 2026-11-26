@@ -1,12 +1,13 @@
-# tests/conftest.py
 import numpy as np
 import pytest
 
 MU_EARTH = 3.986004418e14  # м^3/с^2
 
+
 @pytest.fixture
 def mu():
     return MU_EARTH
+
 
 @pytest.fixture
 def leo_orbit():
@@ -20,6 +21,7 @@ def leo_orbit():
         argp=np.deg2rad(45.0),
         nu=np.deg2rad(10.0),
     )
+
 
 @pytest.fixture
 def eccentric_orbit():
